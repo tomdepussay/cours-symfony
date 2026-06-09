@@ -1,6 +1,15 @@
 # AGENTS.md — Plateforme de location (type Airbnb)
 
-Instructions pour les agents IA travaillant sur ce dépôt. Répondre en **français**. Ne pas ajouter de commentaires dans le code PHP/Twig/JS sauf nécessité métier non évidente.
+Instructions pour les agents IA travaillant sur ce dépôt. Répondre en **français**.
+
+## Règle absolue : zéro commentaire inutile
+
+**Ne jamais ajouter de commentaires** dans le code PHP, Twig ou JS, sauf si le *pourquoi* est non évident pour un développeur (contrainte cachée, contournement de bug, invariant subtil). En particulier :
+
+- Pas de commentaires de section (`{# Logo #}`, `{# Colonne 1 #}`, `// Controller`, etc.)
+- Pas de commentaires qui répètent ce que le nom de la variable ou du bloc dit déjà
+- Pas de docblocks multi-lignes ou de blocs de commentaires explicatifs
+- Les noms bien choisis remplacent les commentaires
 
 ## Contexte projet
 

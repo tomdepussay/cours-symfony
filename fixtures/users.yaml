@@ -1,0 +1,61 @@
+App\Entity\User:
+    host_marie:
+        email: 'marie.dupont@example.com'
+        passwordHash: '<(password_hash("password", PASSWORD_BCRYPT))>'
+        status: 'active'
+        isEmailVerified: true
+        preferredLanguage: 'fr'
+        preferredCurrency: 'EUR'
+        createdAt: '<(new \DateTimeImmutable("-2 years"))>'
+
+    host_nicolas:
+        email: 'nicolas.azur@example.com'
+        passwordHash: '<(password_hash("password", PASSWORD_BCRYPT))>'
+        status: 'active'
+        isEmailVerified: true
+        preferredLanguage: 'fr'
+        preferredCurrency: 'EUR'
+        createdAt: '<(new \DateTimeImmutable("-18 months"))>'
+
+    host_laurent:
+        email: 'laurent.vignes@example.com'
+        passwordHash: '<(password_hash("password", PASSWORD_BCRYPT))>'
+        status: 'active'
+        isEmailVerified: true
+        preferredLanguage: 'fr'
+        preferredCurrency: 'EUR'
+        createdAt: '<(new \DateTimeImmutable("-1 year"))>'
+
+    host_camille:
+        email: 'camille.provence@example.com'
+        passwordHash: '<(password_hash("password", PASSWORD_BCRYPT))>'
+        status: 'active'
+        isEmailVerified: true
+        preferredLanguage: 'fr'
+        preferredCurrency: 'EUR'
+        createdAt: '<(new \DateTimeImmutable("-14 months"))>'
+
+App\Entity\UserProfile:
+    profile_marie:
+        user: '@host_marie'
+        firstName: 'Marie'
+        lastName: 'Dupont'
+        bio: 'Hôte passionnée à Paris depuis 5 ans.'
+
+    profile_nicolas:
+        user: '@host_nicolas'
+        firstName: 'Nicolas'
+        lastName: 'Beaumont'
+        bio: 'Propriétaire de la Villa Azur sur la Côte d''Azur.'
+
+    profile_laurent:
+        user: '@host_laurent'
+        firstName: 'Laurent'
+        lastName: 'Moreau'
+        bio: 'Viticulteur et hôte dans le vignoble bordelais.'
+
+    profile_camille:
+        user: '@host_camille'
+        firstName: 'Camille'
+        lastName: 'Bernard'
+        bio: 'Hôte du Sud, adepte du soleil et de la bonne cuisine.'

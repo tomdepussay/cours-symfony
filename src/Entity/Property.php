@@ -497,4 +497,43 @@ class Property
 
         return $this;
     }
+
+    public function getCoverMedia(): ?PropertyMedia
+    {
+        foreach ($this->media as $media) {
+            if ($media->isCover()) {
+                return $media;
+            }
+        }
+
+        return $this->media->first() ?: null;
+    }
+
+    public function isNew(): bool
+    {
+        if ($this->createdAt === null) {
+            return false;
+        }
+
+        return $this->createdAt > new \DateTimeImmutable('-30 days');
+    }
+
+    public function getAverageRating(): ?float
+    {
+        if ($this->reviews->isEmpty()) {
+            return null;
+        }
+
+        $total = 0;
+        foreach ($this->reviews as $review) {
+            $total += $review->getRating();
+        }
+
+        return round($total / $this->reviews->count(), 2);
+    }
+
+    public function getReviewsCount(): int
+    {
+        return $this->reviews->count();
+    }
 }

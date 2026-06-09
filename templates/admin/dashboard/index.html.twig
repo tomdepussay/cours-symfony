@@ -1,0 +1,21 @@
+{% extends 'admin/layout/base.html.twig' %}
+
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Vue d'ensemble de la plateforme{% endblock %}
+
+{% block admin_body %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        {% for stat in stats %}
+            {% include 'admin/dashboard/_stat_card.html.twig' %}
+        {% endfor %}
+    </div>
+
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+        <div class="xl:col-span-2">
+            {% include 'admin/dashboard/_recent_bookings.html.twig' %}
+        </div>
+        <div>
+            {% include 'admin/dashboard/_recent_users.html.twig' %}
+        </div>
+    </div>
+{% endblock %}

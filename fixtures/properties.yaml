@@ -1,0 +1,390 @@
+App\Entity\Property:
+    property_paris:
+        host: '@host_marie'
+        cancellationPolicy: '@policy_flexible'
+        title: 'Appartement cosy au cœur de Paris'
+        description: 'Superbe appartement haussmannien lumineux, idéalement situé dans le 1er arrondissement.'
+        propertyType: 'apartment'
+        status: 'published'
+        maxGuests: 4
+        bedrooms: 2
+        beds: 2
+        bathrooms: 1
+        pricePerNight: '89.00'
+        cleaningFee: '20.00'
+        instantBooking: true
+        createdAt: '<(new \DateTimeImmutable("-4 months"))>'
+
+    property_nice:
+        host: '@host_nicolas'
+        cancellationPolicy: '@policy_moderate'
+        title: 'Villa Azur avec vue mer'
+        description: 'Magnifique villa avec piscine et vue panoramique sur la Méditerranée.'
+        propertyType: 'villa'
+        status: 'published'
+        maxGuests: 8
+        bedrooms: 4
+        beds: 5
+        bathrooms: 2
+        pricePerNight: '156.00'
+        cleaningFee: '40.00'
+        securityDeposit: '300.00'
+        instantBooking: false
+        createdAt: '<(new \DateTimeImmutable("-6 months"))>'
+
+    property_bordeaux:
+        host: '@host_laurent'
+        cancellationPolicy: '@policy_flexible'
+        title: 'Mas des Vignes en Gironde'
+        description: 'Mas provençal niché au cœur des vignes bordelaises, calme et authenticité garantis.'
+        propertyType: 'house'
+        status: 'published'
+        maxGuests: 6
+        bedrooms: 3
+        beds: 3
+        bathrooms: 2
+        pricePerNight: '124.00'
+        cleaningFee: '30.00'
+        instantBooking: true
+        createdAt: '<(new \DateTimeImmutable("-10 days"))>'
+
+    property_lyon:
+        host: '@host_marie'
+        cancellationPolicy: '@policy_flexible'
+        title: "L'appartement du cours à Lyon"
+        description: 'Appartement moderne et bien équipé en plein cœur de Lyon, proche du Vieux-Lyon.'
+        propertyType: 'apartment'
+        status: 'published'
+        maxGuests: 3
+        bedrooms: 1
+        beds: 2
+        bathrooms: 1
+        pricePerNight: '73.00'
+        cleaningFee: '15.00'
+        instantBooking: true
+        createdAt: '<(new \DateTimeImmutable("-5 months"))>'
+
+    property_marseille:
+        host: '@host_camille'
+        cancellationPolicy: '@policy_moderate'
+        title: 'Calanques View — Face à la mer'
+        description: 'Appartement avec terrasse face aux calanques, idéal pour les amateurs de nature.'
+        propertyType: 'apartment'
+        status: 'published'
+        maxGuests: 5
+        bedrooms: 2
+        beds: 3
+        bathrooms: 1
+        pricePerNight: '98.00'
+        cleaningFee: '25.00'
+        instantBooking: false
+        createdAt: '<(new \DateTimeImmutable("-3 months"))>'
+
+    property_chamonix:
+        host: '@host_nicolas'
+        cancellationPolicy: '@policy_strict'
+        title: 'Chalet Alpin à Chamonix'
+        description: 'Magnifique chalet en bois avec vue imprenable sur le Mont-Blanc.'
+        propertyType: 'chalet'
+        status: 'published'
+        maxGuests: 10
+        bedrooms: 5
+        beds: 6
+        bathrooms: 3
+        pricePerNight: '210.00'
+        cleaningFee: '60.00'
+        securityDeposit: '500.00'
+        instantBooking: false
+        createdAt: '<(new \DateTimeImmutable("-8 months"))>'
+
+    property_biarritz:
+        host: '@host_camille'
+        cancellationPolicy: '@policy_flexible'
+        title: 'Surf House au Pays Basque'
+        description: 'Maison de surfeur à deux pas de la Grande Plage, ambiance décontractée garantie.'
+        propertyType: 'house'
+        status: 'published'
+        maxGuests: 6
+        bedrooms: 3
+        beds: 4
+        bathrooms: 2
+        pricePerNight: '145.00'
+        cleaningFee: '35.00'
+        instantBooking: true
+        createdAt: '<(new \DateTimeImmutable("-7 months"))>'
+
+    property_aix:
+        host: '@host_camille'
+        cancellationPolicy: '@policy_moderate'
+        title: 'Bastide Provençale à Aix-en-Provence'
+        description: 'Superbe bastide avec jardin et piscine privée au cœur de la Provence.'
+        propertyType: 'villa'
+        status: 'published'
+        maxGuests: 8
+        bedrooms: 4
+        beds: 4
+        bathrooms: 2
+        pricePerNight: '167.00'
+        cleaningFee: '45.00'
+        securityDeposit: '400.00'
+        instantBooking: false
+        createdAt: '<(new \DateTimeImmutable("-15 days"))>'
+
+    property_strasbourg:
+        host: '@host_marie'
+        cancellationPolicy: '@policy_flexible'
+        title: 'Maison à colombages en Alsace'
+        description: 'Authentique maison alsacienne à colombages dans la vieille ville de Strasbourg.'
+        propertyType: 'house'
+        status: 'published'
+        maxGuests: 4
+        bedrooms: 2
+        beds: 2
+        bathrooms: 1
+        pricePerNight: '88.00'
+        cleaningFee: '20.00'
+        instantBooking: true
+        createdAt: '<(new \DateTimeImmutable("-9 months"))>'
+
+    property_saint_tropez:
+        host: '@host_nicolas'
+        cancellationPolicy: '@policy_strict'
+        title: 'Villa Méditerranée à Saint-Tropez'
+        description: 'Villa de luxe avec piscine à débordement et vue sur le golfe de Saint-Tropez.'
+        propertyType: 'villa'
+        status: 'published'
+        maxGuests: 12
+        bedrooms: 6
+        beds: 8
+        bathrooms: 4
+        pricePerNight: '345.00'
+        cleaningFee: '100.00'
+        securityDeposit: '1000.00'
+        instantBooking: false
+        createdAt: '<(new \DateTimeImmutable("-1 year"))>'
+
+    property_vannes:
+        host: '@host_laurent'
+        cancellationPolicy: '@policy_moderate'
+        title: 'Maison Bretonne à Vannes'
+        description: 'Charmante maison bretonne à deux pas du golfe du Morbihan.'
+        propertyType: 'house'
+        status: 'published'
+        maxGuests: 6
+        bedrooms: 3
+        beds: 3
+        bathrooms: 1
+        pricePerNight: '112.00'
+        cleaningFee: '30.00'
+        instantBooking: true
+        createdAt: '<(new \DateTimeImmutable("-5 months"))>'
+
+    property_avignon:
+        host: '@host_camille'
+        cancellationPolicy: '@policy_flexible'
+        title: 'Mas du Lubéron à Avignon'
+        description: 'Mas provençal avec piscine et vue sur le Lubéron, au cœur de la Provence.'
+        propertyType: 'house'
+        status: 'published'
+        maxGuests: 8
+        bedrooms: 4
+        beds: 5
+        bathrooms: 2
+        pricePerNight: '132.00'
+        cleaningFee: '35.00'
+        instantBooking: false
+        createdAt: '<(new \DateTimeImmutable("-6 months"))>'
+
+App\Entity\PropertyAddress:
+    address_paris:
+        property: '@property_paris'
+        country: 'France'
+        city: 'Paris'
+        postalCode: '75001'
+        addressLine1: '15 Rue de Rivoli'
+        latitude: '48.8566'
+        longitude: '2.3522'
+
+    address_nice:
+        property: '@property_nice'
+        country: 'France'
+        city: 'Nice'
+        postalCode: '06000'
+        addressLine1: '3 Promenade des Anglais'
+        latitude: '43.7102'
+        longitude: '7.2620'
+
+    address_bordeaux:
+        property: '@property_bordeaux'
+        country: 'France'
+        city: 'Bordeaux'
+        postalCode: '33000'
+        addressLine1: '12 Route des Châteaux'
+        latitude: '44.8378'
+        longitude: '-0.5792'
+
+    address_lyon:
+        property: '@property_lyon'
+        country: 'France'
+        city: 'Lyon'
+        postalCode: '69002'
+        addressLine1: '8 Cours du Docteur Long'
+        latitude: '45.7640'
+        longitude: '4.8357'
+
+    address_marseille:
+        property: '@property_marseille'
+        country: 'France'
+        city: 'Marseille'
+        postalCode: '13008'
+        addressLine1: '42 Boulevard de la Corniche'
+        latitude: '43.2965'
+        longitude: '5.3698'
+
+    address_chamonix:
+        property: '@property_chamonix'
+        country: 'France'
+        city: 'Chamonix'
+        postalCode: '74400'
+        addressLine1: '1 Place de l''Aiguille du Midi'
+        latitude: '45.9237'
+        longitude: '6.8694'
+
+    address_biarritz:
+        property: '@property_biarritz'
+        country: 'France'
+        city: 'Biarritz'
+        postalCode: '64200'
+        addressLine1: '5 Avenue de la Grande Plage'
+        latitude: '43.4832'
+        longitude: '-1.5586'
+
+    address_aix:
+        property: '@property_aix'
+        country: 'France'
+        city: 'Aix-en-Provence'
+        postalCode: '13100'
+        addressLine1: '22 Cours Mirabeau'
+        latitude: '43.5297'
+        longitude: '5.4474'
+
+    address_strasbourg:
+        property: '@property_strasbourg'
+        country: 'France'
+        city: 'Strasbourg'
+        postalCode: '67000'
+        addressLine1: '7 Rue du Vieux Marché aux Poissons'
+        latitude: '48.5734'
+        longitude: '7.7521'
+
+    address_saint_tropez:
+        property: '@property_saint_tropez'
+        country: 'France'
+        city: 'Saint-Tropez'
+        postalCode: '83990'
+        addressLine1: '18 Chemin des Salins'
+        latitude: '43.2677'
+        longitude: '6.6404'
+
+    address_vannes:
+        property: '@property_vannes'
+        country: 'France'
+        city: 'Vannes'
+        postalCode: '56000'
+        addressLine1: '3 Rue Saint-Vincent'
+        latitude: '47.6587'
+        longitude: '-2.7600'
+
+    address_avignon:
+        property: '@property_avignon'
+        country: 'France'
+        city: 'Avignon'
+        postalCode: '84000'
+        addressLine1: '14 Place du Palais des Papes'
+        latitude: '43.9493'
+        longitude: '4.8059'
+
+App\Entity\PropertyMedia:
+    media_paris_cover:
+        property: '@property_paris'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_nice_cover:
+        property: '@property_nice'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_bordeaux_cover:
+        property: '@property_bordeaux'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_lyon_cover:
+        property: '@property_lyon'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_marseille_cover:
+        property: '@property_marseille'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1529408632839-a54952c491e5?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_chamonix_cover:
+        property: '@property_chamonix'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_biarritz_cover:
+        property: '@property_biarritz'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_aix_cover:
+        property: '@property_aix'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_strasbourg_cover:
+        property: '@property_strasbourg'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_saint_tropez_cover:
+        property: '@property_saint_tropez'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1548013146-72479768bada?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_vannes_cover:
+        property: '@property_vannes'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true
+
+    media_avignon_cover:
+        property: '@property_avignon'
+        mediaType: 'image'
+        fileUrl: 'https://images.unsplash.com/photo-1468824357306-a439d58ccb1c?w=600&h=600&fit=crop'
+        sortOrder: 0
+        isCover: true

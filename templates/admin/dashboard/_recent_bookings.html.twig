@@ -1,0 +1,44 @@
+{% set statusLabels = { confirmed: 'Confirmée', pending: 'En attente', completed: 'Terminée', cancelled: 'Annulée' } %}
+{% set statusClasses = {
+    confirmed: 'bg-green-100 text-green-700',
+    pending:   'bg-yellow-100 text-yellow-700',
+    completed: 'bg-blue-100 text-blue-700',
+    cancelled: 'bg-red-100 text-red-700',
+} %}
+
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100">
+        <h2 class="text-sm font-semibold text-gray-900">Réservations récentes</h2>
+        <a href="#" class="text-xs text-[#FF385C] font-medium hover:underline">Voir tout</a>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="bg-gray-50 text-left">
+                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Voyageur</th>
+                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Logement</th>
+                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Dates</th>
+                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Montant</th>
+                    <th class="px-6 py-3 text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for booking in recentBookings %}
+                    <tr class="hover:bg-gray-50 transition-colors">
+                        <td class="px-6 py-4 font-mono text-xs text-gray-500">{{ booking.id }}</td>
+                        <td class="px-6 py-4 font-medium text-gray-900">{{ booking.guest }}</td>
+                        <td class="px-6 py-4 text-gray-600">{{ booking.property }}</td>
+                        <td class="px-6 py-4 text-gray-600 whitespace-nowrap">{{ booking.dates }}</td>
+                        <td class="px-6 py-4 font-semibold text-gray-900">{{ booking.amount }}</td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium {{ statusClasses[booking.status] }}">
+                                {{ statusLabels[booking.status] }}
+                            </span>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

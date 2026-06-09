@@ -1,0 +1,22 @@
+<section class="max-w-screen-xl mx-auto px-4 sm:px-6 lg:px-8 py-8" aria-label="Logements disponibles">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-10">
+        {% for property in properties %}
+            {% include 'home/_property_card.html.twig' %}
+        {% else %}
+            <p class="col-span-full text-center text-gray-500 py-16">Aucun logement disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+
+    {% if properties|length > 0 %}
+        <div class="flex justify-center mt-12">
+            <button
+                type="button"
+                class="border border-gray-900 text-gray-900 text-sm font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors"
+            >
+                Afficher plus de logements
+            </button>
+        </div>
+    {% endif %}
+
+</section>

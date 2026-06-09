@@ -1,0 +1,15 @@
+App\Entity\CancellationPolicy:
+    policy_flexible:
+        code: 'flexible'
+        label: 'Flexible'
+        description: 'Annulation gratuite jusqu''à 24h avant l''arrivée. Remboursement intégral.'
+
+    policy_moderate:
+        code: 'moderate'
+        label: 'Modéré'
+        description: 'Annulation gratuite jusqu''à 5 jours avant l''arrivée. Remboursement à 50% après.'
+
+    policy_strict:
+        code: 'strict'
+        label: 'Strict'
+        description: 'Remboursement à 50% jusqu''à 1 semaine avant l''arrivée. Non remboursable ensuite.'
