@@ -1,13 +1,13 @@
 {% set route = app.request.attributes.get('_route') %}
 
 {% set nav = [
-    { route: 'app_admin_dashboard', label: 'Dashboard',      icon: 'dashboard' },
-    { route: 'app_admin_dashboard', label: 'Logements',      icon: 'home' },
-    { route: 'app_admin_dashboard', label: 'Réservations',   icon: 'calendar' },
-    { route: 'app_admin_dashboard', label: 'Utilisateurs',   icon: 'users' },
-    { route: 'app_admin_dashboard', label: 'Paiements',      icon: 'currency' },
-    { route: 'app_admin_dashboard', label: 'Avis',           icon: 'star' },
-    { route: 'app_admin_dashboard', label: 'Litiges',        icon: 'flag' },
+    { route: 'app_admin_dashboard',       prefix: 'app_admin_dashboard', label: 'Dashboard',      icon: 'dashboard' },
+    { route: 'app_admin_property_index',  prefix: 'app_admin_property',  label: 'Logements',      icon: 'home' },
+    { route: 'app_admin_dashboard',       prefix: 'app_admin_booking',   label: 'Réservations',   icon: 'calendar' },
+    { route: 'app_admin_dashboard',       prefix: 'app_admin_user',      label: 'Utilisateurs',   icon: 'users' },
+    { route: 'app_admin_dashboard',       prefix: 'app_admin_payment',   label: 'Paiements',      icon: 'currency' },
+    { route: 'app_admin_dashboard',       prefix: 'app_admin_review',    label: 'Avis',           icon: 'star' },
+    { route: 'app_admin_dashboard',       prefix: 'app_admin_dispute',   label: 'Litiges',        icon: 'flag' },
 ] %}
 
 <aside class="w-64 flex-shrink-0 bg-gray-900 flex flex-col">
@@ -19,7 +19,7 @@
 
     <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
         {% for item in nav %}
-            {% set is_active = route == item.route and item.label == 'Dashboard' %}
+            {% set is_active = route starts with item.prefix %}
             <a
                 href="{{ path(item.route) }}"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors {{ is_active ? 'bg-gray-700 text-white' : 'text-gray-400 hover:bg-gray-800 hover:text-white' }}"

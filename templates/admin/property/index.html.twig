@@ -1,0 +1,105 @@
+{% extends 'admin/layout/base.html.twig' %}
+
+{% block page_title %}Logements{% endblock %}
+{% block page_subtitle %}Gérez les annonces de la plateforme{% endblock %}
+
+{% block admin_body %}
+
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="mb-4 px-4 py-3 rounded-lg text-sm font-medium {{ label == 'success' ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200' }}">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endfor %}
+
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+
+    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <p class="text-sm text-gray-500">{{ properties|length }} logement{{ properties|length > 1 ? 's' : '' }}</p>
+        <a href="{{ path('app_admin_property_new') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-[#FF385C] hover:bg-[#E31C5F] text-white text-sm font-medium rounded-lg transition-colors">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+            Nouveau logement
+        </a>
+    </div>
+
+    {% if properties is empty %}
+        <div class="px-6 py-16 text-center">
+            <p class="text-gray-400 text-sm">Aucun logement pour le moment.</p>
+        </div>
+    {% else %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="bg-gray-50 border-b border-gray-100 text-left">
+                        <th class="px-6 py-3 font-medium text-gray-500">Logement</th>
+                        <th class="px-6 py-3 font-medium text-gray-500">Hôte</th>
+                        <th class="px-6 py-3 font-medium text-gray-500">Type</th>
+                        <th class="px-6 py-3 font-medium text-gray-500">Prix / nuit</th>
+                        <th class="px-6 py-3 font-medium text-gray-500">Statut</th>
+                        <th class="px-6 py-3 font-medium text-gray-500">Créé le</th>
+                        <th class="px-6 py-3 font-medium text-gray-500 text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for property in properties %}
+                        {% set statusColor = {
+                            'draft':      'bg-yellow-100 text-yellow-700',
+                            'published':  'bg-green-100 text-green-700',
+                            'archived':   'bg-gray-100 text-gray-500'
+                        } %}
+                        {% set statusLabel = {
+                            'draft':      'Brouillon',
+                            'published':  'Publié',
+                            'archived':   'Archivé'
+                        } %}
+                        {% set typeLabel = {
+                            'apartment': 'Appartement',
+                            'house':     'Maison',
+                            'villa':     'Villa',
+                            'studio':    'Studio',
+                            'loft':      'Loft',
+                            'cabin':     'Chalet',
+                            'cottage':   'Cottage',
+                            'other':     'Autre'
+                        } %}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <div class="font-medium text-gray-900 max-w-xs truncate">{{ property.title }}</div>
+                                {% if property.address %}
+                                    <div class="text-xs text-gray-400 mt-0.5">{{ property.address.city }}, {{ property.address.country }}</div>
+                                {% endif %}
+                            </td>
+                            <td class="px-6 py-4 text-gray-600">{{ property.host.userIdentifier }}</td>
+                            <td class="px-6 py-4 text-gray-600">{{ typeLabel[property.propertyType] ?? property.propertyType }}</td>
+                            <td class="px-6 py-4 font-medium text-gray-900">{{ property.pricePerNight|number_format(2, ',', ' ') }} €</td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium {{ statusColor[property.status] ?? 'bg-gray-100 text-gray-500' }}">
+                                    {{ statusLabel[property.status] ?? property.status }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-gray-500">{{ property.createdAt|date('d/m/Y') }}</td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center justify-end gap-2">
+                                    <a href="{{ path('app_admin_property_edit', { id: property.id }) }}" class="px-3 py-1.5 text-xs font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors">
+                                        Modifier
+                                    </a>
+                                    <form method="post" action="{{ path('app_admin_property_delete', { id: property.id }) }}" onsubmit="return confirm('Supprimer ce logement ?')">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete_property_' ~ property.id) }}">
+                                        <button type="submit" class="px-3 py-1.5 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors">
+                                            Supprimer
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

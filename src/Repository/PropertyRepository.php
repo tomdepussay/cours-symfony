@@ -18,6 +18,19 @@ class PropertyRepository extends ServiceEntityRepository
         parent::__construct($registry, Property::class);
     }
 
+    /** @return Property[] */
+    public function findAllForAdmin(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->addSelect('h', 'hp', 'a')
+            ->innerJoin('p.host', 'h')
+            ->leftJoin('h.profile', 'hp')
+            ->leftJoin('p.address', 'a')
+            ->orderBy('p.createdAt', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
+
     public function findOneForShow(mixed $id): ?Property
     {
         return $this->createQueryBuilder('p')
