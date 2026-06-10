@@ -22,6 +22,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255, unique: true)]
     private ?string $email = null;
 
+    #[ORM\Column(type: Types::JSON)]
+    private array $roles = [];
+
     #[ORM\Column(length: 255)]
     private ?string $passwordHash = null;
 
@@ -107,12 +110,14 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getRoles(): array
     {
-        $roles = ['ROLE_USER'];
-        foreach ($this->userRoles as $userRole) {
-            $roles[] = $userRole->getRole()->getCode();
-        }
+        return $this->roles;
+    }
 
-        return array_unique($roles);
+    public function setRoles(array $roles): static
+    {
+        $this->roles = $roles;
+
+        return $this;
     }
 
     public function eraseCredentials(): void
