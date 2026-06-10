@@ -17,4 +17,20 @@ class ReservationRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Reservation::class);
     }
+
+    public function findOneWithProperty(mixed $id): ?Reservation
+    {
+        return $this->createQueryBuilder('r')
+            ->addSelect('p', 'a', 'm', 'h', 'hp', 'g')
+            ->innerJoin('r.property', 'p')
+            ->leftJoin('p.address', 'a')
+            ->leftJoin('p.media', 'm')
+            ->innerJoin('p.host', 'h')
+            ->leftJoin('h.profile', 'hp')
+            ->innerJoin('r.guest', 'g')
+            ->where('r.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

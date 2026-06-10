@@ -12,7 +12,7 @@ use Symfony\Component\Uid\Uuid;
 
 class PropertyController extends AbstractController
 {
-    #[Route('/annonce/{id}', name: 'app_property_show')]
+    #[Route('/listing/{id}', name: 'app_property_show')]
     public function show(string $id, PropertyRepository $repository): Response
     {
         if (!Uuid::isValid($id)) {

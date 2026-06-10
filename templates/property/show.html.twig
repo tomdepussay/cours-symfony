@@ -221,15 +221,9 @@
                     </div>
                 </div>
 
-                {% if app.user %}
-                    <button type="button" class="w-full py-3.5 bg-[#FF385C] hover:bg-[#E31C5F] text-white font-semibold rounded-xl text-sm transition-colors">
-                        Réserver
-                    </button>
-                {% else %}
-                    <a href="{{ path('app_login') }}" class="block w-full py-3.5 bg-[#FF385C] hover:bg-[#E31C5F] text-white font-semibold rounded-xl text-sm transition-colors text-center">
-                        Connectez-vous pour réserver
-                    </a>
-                {% endif %}
+                <a href="{{ path('app_booking_create', { id: property.id }) }}" class="block w-full py-3.5 bg-[#FF385C] hover:bg-[#E31C5F] text-white font-semibold rounded-xl text-sm transition-colors text-center">
+                    {% if app.user %}Réserver{% else %}Connectez-vous pour réserver{% endif %}
+                </a>
 
                 <p class="text-center text-xs text-gray-400">Aucun montant ne sera débité pour l'instant</p>
 

@@ -1,0 +1,214 @@
+{% extends 'layout/base.html.twig' %}
+
+{% set coverMedia = property.coverMedia %}
+{% set location = property.address ? property.address.city ~ ', ' ~ property.address.country : '' %}
+
+{% block title %}Réserver — {{ property.title }}{% endblock %}
+
+{% block body %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <a href="{{ path('app_property_show', { id: property.id }) }}" class="inline-flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900 mb-8 transition-colors">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        Retour à l'annonce
+    </a>
+
+    <h1 class="text-2xl font-semibold text-gray-900 mb-8">Demande de réservation</h1>
+
+    {% for message in app.flashes('error') %}
+        <div class="mb-6 px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">{{ message }}</div>
+    {% endfor %}
+
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-12">
+
+        <div class="lg:col-span-3">
+            {{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
+
+            <div class="mb-8">
+                <h2 class="text-lg font-semibold text-gray-900 mb-5">Votre voyage</h2>
+
+                <div class="grid grid-cols-2 gap-3 mb-5">
+                    <div>
+                        {{ form_label(form.checkinDate, 'Arrivée', { label_attr: { class: 'block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5' } }) }}
+                        {{ form_widget(form.checkinDate, { attr: {
+                            id: 'checkin-input',
+                            class: 'w-full px-4 py-3 border border-gray-300 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#FF385C] focus:border-transparent transition'
+                        }}) }}
+                        {{ form_errors(form.checkinDate) }}
+                    </div>
+                    <div>
+                        {{ form_label(form.checkoutDate, 'Départ', { label_attr: { class: 'block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5' } }) }}
+                        {{ form_widget(form.checkoutDate, { attr: {
+                            id: 'checkout-input',
+                            class: 'w-full px-4 py-3 border border-gray-300 rounded-xl text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#FF385C] focus:border-transparent transition'
+                        }}) }}
+                        {{ form_errors(form.checkoutDate) }}
+                    </div>
+                </div>
+
+                <div>
+                    {{ form_label(form.guestsCount, 'Voyageurs', { label_attr: { class: 'block text-xs font-semibold text-gray-700 uppercase tracking-wide mb-1.5' } }) }}
+                    <div class="flex items-center gap-4 border border-gray-300 rounded-xl px-4 py-3 w-full max-w-xs">
+                        <button type="button" id="guests-minus" class="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:border-gray-900 transition-colors disabled:opacity-30" disabled>
+                            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M20 12H4"/></svg>
+                        </button>
+                        {{ form_widget(form.guestsCount, { attr: {
+                            id: 'guests-input',
+                            class: 'w-8 text-center text-sm font-medium text-gray-900 border-none outline-none bg-transparent'
+                        }}) }}
+                        <button type="button" id="guests-plus" class="w-7 h-7 rounded-full border border-gray-300 flex items-center justify-center text-gray-600 hover:border-gray-900 transition-colors">
+                            <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                        </button>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1.5">Maximum {{ property.maxGuests }} voyageur{{ property.maxGuests > 1 ? 's' : '' }}</p>
+                    {{ form_errors(form.guestsCount) }}
+                </div>
+            </div>
+
+            <div id="price-breakdown" class="hidden border-t border-gray-200 pt-8 mb-8 space-y-3">
+                <h2 class="text-lg font-semibold text-gray-900 mb-5">Détail du prix</h2>
+                <div class="flex justify-between text-sm text-gray-700">
+                    <span id="nights-label" class="underline cursor-pointer"></span>
+                    <span id="nights-total"></span>
+                </div>
+                {% if property.cleaningFee %}
+                    <div class="flex justify-between text-sm text-gray-700">
+                        <span class="underline cursor-pointer">Frais de ménage</span>
+                        <span id="cleaning-fee-amount">{{ property.cleaningFee|number_format(0, ',', ' ') }} €</span>
+                    </div>
+                {% endif %}
+                <div class="flex justify-between text-sm text-gray-700">
+                    <span class="underline cursor-pointer">Frais de service Airbnb</span>
+                    <span id="service-fee"></span>
+                </div>
+                <div class="flex justify-between text-sm font-semibold text-gray-900 pt-3 border-t border-gray-200">
+                    <span>Total</span>
+                    <span id="total-price"></span>
+                </div>
+            </div>
+
+            <button
+                type="submit"
+                id="submit-btn"
+                class="w-full py-4 bg-[#FF385C] hover:bg-[#E31C5F] text-white font-semibold rounded-xl text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#FF385C]"
+            >
+                Réserver
+            </button>
+
+            {{ form_end(form) }}
+        </div>
+
+        <div class="lg:col-span-2">
+            <div class="sticky top-28 border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
+                <div class="aspect-video bg-gray-100">
+                    <img
+                        src="{{ coverMedia ? coverMedia.fileUrl : 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&h=400&fit=crop' }}"
+                        alt="{{ property.title }}"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
+                <div class="p-5">
+                    <p class="font-semibold text-gray-900 leading-tight">{{ property.title }}</p>
+                    {% if location %}
+                        <p class="text-sm text-gray-500 mt-0.5">{{ location }}</p>
+                    {% endif %}
+                    {% if property.averageRating %}
+                        <div class="flex items-center gap-1 mt-2 text-sm text-gray-700">
+                            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span class="font-semibold">{{ property.averageRating|number_format(2, ',', '') }}</span>
+                            <span class="text-gray-400">({{ property.reviewsCount }} avis)</span>
+                        </div>
+                    {% endif %}
+                    <p class="mt-3 text-sm text-gray-900">
+                        <span class="font-semibold">{{ property.pricePerNight|number_format(0, '', ' ') }} €</span>
+                        <span class="text-gray-500"> la nuit</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+(function () {
+    const pricePerNight = {{ property.pricePerNight }};
+    const cleaningFee   = {{ property.cleaningFee ?? 0 }};
+    const maxGuests     = {{ property.maxGuests }};
+
+    const checkinInput  = document.getElementById('checkin-input');
+    const checkoutInput = document.getElementById('checkout-input');
+    const guestsInput   = document.getElementById('guests-input');
+    const minusBtn      = document.getElementById('guests-minus');
+    const plusBtn       = document.getElementById('guests-plus');
+    const breakdown     = document.getElementById('price-breakdown');
+    const nightsLabel   = document.getElementById('nights-label');
+    const nightsTotal   = document.getElementById('nights-total');
+    const serviceFeeEl  = document.getElementById('service-fee');
+    const totalEl       = document.getElementById('total-price');
+
+    function fmt(n) {
+        return n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+    }
+
+    function updatePrice() {
+        const checkin  = checkinInput.value  ? new Date(checkinInput.value)  : null;
+        const checkout = checkoutInput.value ? new Date(checkoutInput.value) : null;
+
+        if (!checkin || !checkout || checkout <= checkin) {
+            breakdown.classList.add('hidden');
+            return;
+        }
+
+        const nights = Math.round((checkout - checkin) / 86400000);
+        if (nights <= 0) { breakdown.classList.add('hidden'); return; }
+
+        const nTotal = nights * pricePerNight;
+        const sFee   = Math.round(nTotal * 0.12);
+        const total  = nTotal + cleaningFee + sFee;
+
+        nightsLabel.textContent  = `${pricePerNight.toLocaleString('fr-FR')} € × ${nights} nuit${nights > 1 ? 's' : ''}`;
+        nightsTotal.textContent  = fmt(nTotal);
+        serviceFeeEl.textContent = fmt(sFee);
+        totalEl.textContent      = fmt(total);
+
+        breakdown.classList.remove('hidden');
+
+        checkoutInput.setCustomValidity(checkout <= checkin ? 'La date de départ doit être après la date d\'arrivée.' : '');
+    }
+
+    function updateGuestButtons() {
+        const v = parseInt(guestsInput.value, 10) || 1;
+        minusBtn.disabled = v <= 1;
+        plusBtn.disabled  = v >= maxGuests;
+    }
+
+    checkinInput.addEventListener('change', function () {
+        const d = new Date(this.value);
+        d.setDate(d.getDate() + 1);
+        checkoutInput.min = d.toISOString().split('T')[0];
+        if (checkoutInput.value && new Date(checkoutInput.value) <= new Date(this.value)) {
+            checkoutInput.value = '';
+        }
+        updatePrice();
+    });
+
+    checkoutInput.addEventListener('change', updatePrice);
+
+    minusBtn.addEventListener('click', function () {
+        const v = parseInt(guestsInput.value, 10) || 1;
+        if (v > 1) { guestsInput.value = v - 1; updateGuestButtons(); }
+    });
+
+    plusBtn.addEventListener('click', function () {
+        const v = parseInt(guestsInput.value, 10) || 1;
+        if (v < maxGuests) { guestsInput.value = v + 1; updateGuestButtons(); }
+    });
+
+    guestsInput.addEventListener('input', updateGuestButtons);
+
+    updateGuestButtons();
+    updatePrice();
+})();
+</script>
+{% endblock %}
