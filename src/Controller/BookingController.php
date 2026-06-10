@@ -18,6 +18,17 @@ use Symfony\Component\Uid\Uuid;
 
 class BookingController extends AbstractController
 {
+    #[Route('/bookings', name: 'app_booking_history')]
+    #[IsGranted('ROLE_USER')]
+    public function history(ReservationRepository $repository): Response
+    {
+        $bookings = $repository->findByGuest($this->getUser());
+
+        return $this->render('booking/history.html.twig', [
+            'bookings' => $bookings,
+        ]);
+    }
+
     #[Route('/listing/{id}/book', name: 'app_booking_create')]
     #[IsGranted('ROLE_USER')]
     public function create(
