@@ -18,6 +18,27 @@ class PropertyRepository extends ServiceEntityRepository
         parent::__construct($registry, Property::class);
     }
 
+    public function findOneForShow(mixed $id): ?Property
+    {
+        return $this->createQueryBuilder('p')
+            ->addSelect('a', 'm', 'h', 'hp', 'pa', 'am', 'r', 'rv', 'rvp', 'ru', 'cp')
+            ->leftJoin('p.address', 'a')
+            ->leftJoin('p.media', 'm')
+            ->innerJoin('p.host', 'h')
+            ->leftJoin('h.profile', 'hp')
+            ->leftJoin('p.propertyAmenities', 'pa')
+            ->leftJoin('pa.amenity', 'am')
+            ->leftJoin('p.reviews', 'r')
+            ->leftJoin('r.reviewer', 'rv')
+            ->leftJoin('rv.profile', 'rvp')
+            ->leftJoin('p.rules', 'ru')
+            ->leftJoin('p.cancellationPolicy', 'cp')
+            ->where('p.id = :id')
+            ->setParameter('id', $id)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
     /** @return Property[] */
     public function findPublished(): array
     {
